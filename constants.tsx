@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavItem, Skill, Project, ContactLink, Experience } from './types';
+import { NavItem, Skill, Project, ContactLink, Experience, ResearchPaper } from './types';
 // Import FontAwesome icons that are still used (e.g., for resume download, heart icon)
 import { faDownload, faHeart } from '@fortawesome/free-solid-svg-icons';
 
@@ -8,7 +8,7 @@ export const YOUR_EMAIL = "karthikreddytheepi@gmail.com";
 export const YOUR_LINKEDIN_USERNAME = "tkarthikreddy"; 
 export const YOUR_GITHUB_USERNAME = "T-Karthik-Reddy"; 
 export const YOUR_LEETCODE_USERNAME = "u/T-Karthik-Reddy/"; 
-export const YOUR_RESUME_PATH = "Karthik_Resume_a.pdf";
+export const YOUR_RESUME_PATH = "t_karthik_reddy_resume.pdf";
 
 export const NAVBAR_LOGO_TEXT = "KR";
 export const SITE_TITLE = `${YOUR_NAME} | AI & Systems Portfolio`;
@@ -47,6 +47,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'skills', label: 'Skills', href: '#skills' },
   { id: 'experience', label: 'Experience', href: '#experience' },
   { id: 'projects', label: 'Projects', href: '#projects' },
+  { id: 'research', label: 'Research', href: '#research' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
@@ -154,8 +155,16 @@ export const EXPERIENCE_DATA: Experience[] = [
     duration: 'Jun 2025 - Aug 2025',
     description: 'Evaluated and deployed Vision Transformer (ViT) architectures to denoise high-resolution SAR satellite imagery. Optimized deep learning inference pipelines utilizing mixed-precision (FP16) and batched execution, reducing VRAM footprint by 40% and accelerating throughput over baseline CNN models.',
     images: [
-      '/my-portfolio/experience/nrsc-1.jpg',
-      '/my-portfolio/experience/nrsc-2.jpg'
+      {
+        thumb: 'experience/nrsc-1-thumb.webp',
+        full: 'experience/nrsc-1-full.webp',
+        alt: 'NRSC - ISRO research internship work 1',
+      },
+      {
+        thumb: 'experience/nrsc-2-thumb.webp',
+        full: 'experience/nrsc-2-full.webp',
+        alt: 'NRSC - ISRO research internship work 2',
+      },
     ]
   },
 ];
@@ -163,78 +172,100 @@ export const EXPERIENCE_DATA: Experience[] = [
 
 export const PROJECTS_DATA: Project[] = [
   {
-    id: 'project-agent-engine',
-    title: 'High-Frequency Multi-Agent Orchestration Engine',
-    description: 'A High-Frequency Trading (HFT)-grade AI Orchestration Engine built purely in Rust. Designed to bypass network bottlenecks, eliminate CPU false sharing, and execute million-agent mathematical graph searches directly on bare-metal silicon.',
-    tags: ['Rust', 'Lock-Free', 'Bare-Metal', 'Atomics'],
-    performanceMetrics: [
-      '2.42M agents/sec peak throughput',
-      '413ns average latency',
-      'Multi-Consumer CPU Partitioning',
-      'Striped SPSC Queues (Zero False Sharing)'
-    ],
-    architecture: ['Agents', 'SPSC Queues', 'Consumer Cores (NSW Graph Math)'],
-    date: 'Recent',
-    repoUrl: 'https://github.com/T-Karthik-Reddy/Multi-Agent-Orhcestrator-Engine'
-  },
-  {
     id: 'project-kv-store',
     title: 'High-Performance Distributed Key-Value Store',
-    description: 'A lightning-fast, highly concurrent distributed Key-Value store leveraging io_uring with Kernel Polling (SQPOLL) and a custom work-stealing thread pool to achieve extreme throughput.',
+    description: 'A distributed key-value store built from scratch in C++20 leveraging io_uring and a deterministic thread-per-core architecture, backed by Raft consensus and an append-only Write-Ahead Log (WAL) for strict fault tolerance.',
     tags: ['C++20', 'io_uring', 'Raft Consensus', 'Zero-Copy'],
     performanceMetrics: [
-      '1,640,631 Requests/sec',
-      '6.72ms Avg Latency',
-      'Single-Producer io_uring Architecture',
-      'Fully pipelined HTTP ingestion'
+      '1,640,631 Requests/sec (wrk, 8 threads, 400 conns)',
+      'Dockerized Ubuntu 24.04 pipelined HTTP benchmark',
+      'Raft leader election & log replication',
+      'Append-only WAL & deterministic recovery'
     ],
-    architecture: ['HTTP Client', 'Work-Stealing Pool', 'io_uring Ring', 'Storage & WAL'],
-    date: 'Recent',
+    architecture: ['HTTP Client', 'Work-Stealing Pool', 'io_uring Ring', 'Raft & WAL'],
+    date: 'Featured',
     repoUrl: 'https://github.com/T-Karthik-Reddy/Distributed-KV-Store'
   },
   {
     id: 'project-message-broker',
     title: 'Low-Latency Distributed Message Broker',
-    description: 'A high-performance event streaming broker in Java that bypasses standard abstractions. Utilizes Project Panama (FFM API) and an LMAX Disruptor for a strictly Zero-GC hot path.',
-    tags: ['Java 22', 'io_uring / mmap', 'Netty', 'Disruptor'],
+    description: 'A clustered event-streaming broker in Java 22 bypassing JVM overhead via Project Panama (FFM API), io_uring zero-copy network ingestion, an LMAX Disruptor ring buffer, and a custom binary Netty wire protocol.',
+    tags: ['Java 22 (FFM API)', 'io_uring', 'Netty', 'Disruptor'],
     performanceMetrics: [
-      '> 1,000,000 ops/sec (Linux NVMe)',
-      '133.8 ns inter-thread publish latency',
-      '0 Bytes/op allocations on hot path',
-      'CPU Cache-Line Padded Events'
+      '> 1,000,000 ops/sec on Linux',
+      '133.8 ns JMH response time (arm64)',
+      'Zero-copy ingestion via Project Panama',
+      'Leader-follower replication & automated failover'
     ],
-    architecture: ['Netty TCP', 'LMAX Disruptor', 'Page Cache / io_uring'],
-    date: 'Recent',
+    architecture: ['Netty TCP', 'LMAX Disruptor', 'io_uring / Page Cache'],
+    date: 'Featured',
     repoUrl: 'https://github.com/T-Karthik-Reddy/Distributed-Message-Broker'
   },
   {
-    id: 'project-wasm-runtime',
-    title: 'Distributed WebAssembly Serverless Runtime',
-    description: 'A high-performance distributed serverless runtime built in Rust simulating edge-compute infrastructure. Executes untrusted WebAssembly code with microsecond-scale cold starts and stateful live migration.',
-    tags: ['Rust', 'Wasmtime', 'gRPC', 'JIT Compilation'],
+    id: 'project-agent-engine',
+    title: 'High-Frequency Multi-Agent Orchestration Engine',
+    description: 'A bare-metal Rust orchestration engine designed to coordinate massive concurrent agent swarms with lock-free inter-agent message channels, atomic state management, and strict resource bounds.',
+    tags: ['Rust', 'Lock-Free', 'Bare-Metal', 'Atomics'],
     performanceMetrics: [
-      '54.16 µs Cold Starts',
-      '3.81 ms Stateful Live Migration',
-      'Zero-Trust Memory Isolation',
-      'Pre-allocated Pooling Allocator'
+      '2.42M agents/sec peak (8-core Apple Silicon)',
+      '413 ns average latency',
+      'NSW graph-based routing & thread partitioning',
+      'Lock-free SPSC queues (zero false sharing)'
     ],
-    architecture: ['gRPC Controller', 'Worker Node', 'Wasmtime JIT Sandbox'],
-    date: 'Recent',
-    repoUrl: 'https://github.com/T-Karthik-Reddy/WASM-Serverless-Runtime'
+    architecture: ['Agents', 'Lock-Free Queues', 'Consumer Cores (NSW Graph)'],
+    date: 'Featured',
+    repoUrl: 'https://github.com/T-Karthik-Reddy/Multi-Agent-Orhcestrator-Engine'
   },
   {
-    id: 'project-scholarflow',
-    title: 'ScholarFlow',
-    description: 'An elegant, local-first web application designed for researchers to intuitively manage, read, and chat with arXiv research papers, featuring an auto-implement feature powered by Gemini.',
-    tags: ['React', 'FastAPI', 'Gemini API', 'Local-first'],
+    id: 'project-wasm-runtime',
+    title: 'Distributed WebAssembly (WASM) Serverless Runtime',
+    description: 'A distributed edge-compute runtime built in Rust for executing untrusted developer code and agent workloads inside Wasmtime JIT micro-sandboxes with microsecond cold starts and stateful live migration over gRPC.',
+    tags: ['Rust', 'Wasmtime', 'gRPC', 'JIT Compilation'],
     performanceMetrics: [
-      'Local PDF File System Storage',
-      'Generates runnable code projects',
-      'Zero Server Persistence',
-      'Continuous scroll advanced PDF viewer'
+      '54.16 µs cold starts',
+      '3.81 ms stateful live migration',
+      'Zero-trust Wasmtime JIT memory isolation',
+      'Zero-downtime gRPC node failover'
     ],
-    architecture: ['React UI', 'FastAPI Backend', 'SQLite', 'File System API'],
-    date: 'Recent',
-    repoUrl: 'https://github.com/T-Karthik-Reddy/ScholarFlow'
+    architecture: ['gRPC Controller', 'Worker Node', 'Wasmtime JIT Sandbox'],
+    date: 'Featured',
+    repoUrl: 'https://github.com/T-Karthik-Reddy/WASM-Serverless-Runtime'
+  },
+];
+
+export const RESEARCH_DATA: ResearchPaper[] = [
+  {
+    id: 'paper-agent-audit',
+    title: "Say What You Did: Auditing Whether Tool-Using LLM Agents' Explanations Match Their Action Logs",
+    authors: 'Shritij Reddy Ramidi, Theepireddy Karthik Reddy',
+    venue: 'ACM FAccT 2027 Submission',
+    date: 'Oct 2026',
+    status: 'Under Review',
+    abstract: 'Built a deterministic audit harness evaluating explanation faithfulness against ground-truth execution traces across 40 tool-use tasks and 720 runs on open-weight models (1.7B–9B), exposing systematic gaps between agent self-reports and logged actions.',
+    keyFindings: [
+      '~35% of agent explanations misrepresent logged tool calls',
+      '89% of free-text reports omit recovered tool failures',
+      '40 tool-use tasks & 720 audited runs (1.7B–9B open-weight models)',
+    ],
+    tags: ['LLM Agents', 'AI Auditing', 'Faithfulness', 'Evaluation'],
+    url: 'https://openreview.net/forum?id=BtaqaDSuH5',
+    linkLabel: 'View on OpenReview',
+  },
+  {
+    id: 'paper-sparse-moe',
+    title: 'Precision Floors, Routing Amplification, and 2-Bit Allocation: A 4-Architecture Causal Study of Sparse-MoE Distortion',
+    authors: 'Theepireddy Karthik Reddy',
+    venue: 'ICML 2027 Manuscript',
+    date: 'Dec 2026',
+    status: 'Working Paper',
+    abstract: 'A controlled four-architecture causal study across Qwen4-35B-A3B, LongCat-Flash-Lite, OLMoE-1B-7B-0924, and dense Gemma-4-E2B (12,944 audited records) separating BF16 matmul rounding floors from sparse-MoE routing cascades and auditing strict 2-bit allocation of conditional n-gram memory tables.',
+    keyFindings: [
+      'BF16 rounding floor: 3.2–8.4 × 10⁻⁴ KL (1,537×–1,996× above FP32)',
+      'Dynamic routing amplification: 1.0× to 35.1× at λ = 10⁻⁴',
+      '24/24 Holm–Bonferroni tests survive across disjoint n = 60 panels',
+      'Negative PT-RC result & byte-ledger attribution of 2-bit table allocation',
+    ],
+    tags: ['Sparse MoE', 'Quantization', 'Numerical Precision', 'Causal Study'],
+    availabilityNote: 'Manuscript in preparation (anonymous review copy kept private)',
   },
 ];

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import SectionWrapper from './SectionWrapper';
 import { PROJECTS_DATA } from '../constants';
 import ProjectCard from './ProjectCard';
+import { EASE_EDITORIAL, VIEWPORT_ONCE } from '../lib/motion';
 
 const ProjectsSection: React.FC<{ id: string }> = ({ id }) => {
   return (
@@ -20,12 +21,16 @@ const ProjectsSection: React.FC<{ id: string }> = ({ id }) => {
         {PROJECTS_DATA.map((project, index) => (
           <motion.div
             key={project.id}
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1, duration: 0.8 }}
+            viewport={VIEWPORT_ONCE}
+            transition={{
+              delay: index * 0.06,
+              duration: 0.55,
+              ease: EASE_EDITORIAL,
+            }}
           >
-             <ProjectCard project={project} />
+            <ProjectCard project={project} />
           </motion.div>
         ))}
       </div>

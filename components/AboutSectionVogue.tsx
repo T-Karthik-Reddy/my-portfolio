@@ -2,27 +2,34 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import SectionWrapper from './SectionWrapper';
 import { ABOUT_ME_DESCRIPTION, YOUR_RESUME_PATH } from '../constants';
+import { EASE_EDITORIAL, VIEWPORT_ONCE } from '../lib/motion';
 
 const AboutSectionVogue: React.FC<{ id: string }> = ({ id }) => {
     return (
         <SectionWrapper id={id} title="" className="bg-background py-24 overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
                 {/* Left: Image Composition */}
                 <motion.div
-                    initial={{ opacity: 0, x: -50 }}
+                    initial={{ opacity: 0, x: -28 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
+                    viewport={VIEWPORT_ONCE}
+                    transition={{ duration: 0.65, ease: EASE_EDITORIAL }}
                     className="relative"
                 >
                     <div className="relative z-10 aspect-[3/4] max-w-md mx-auto">
-                        <div className="absolute inset-0 border border-primary/20 translate-x-4 translate-y-4 z-0"></div>
-                        <img
-                            src="vogue.png"
-                            alt="About Me"
-                            className="w-full h-full object-cover shadow-xl relative z-10"
-                        />
+                        <div className="absolute inset-0 border border-primary/20 translate-x-4 translate-y-4 z-0" />
+                        <picture>
+                            <source type="image/webp" srcSet="vogue.webp" />
+                            <img
+                                src="vogue.png"
+                                alt="About Me"
+                                width={1038}
+                                height={1515}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-full object-cover shadow-xl relative z-10"
+                            />
+                        </picture>
 
                         {/* Decorative Quote */}
                         <div className="absolute -bottom-10 -right-10 bg-white p-6 shadow-lg max-w-xs z-20 border border-black/5 hidden md:block">
@@ -35,10 +42,10 @@ const AboutSectionVogue: React.FC<{ id: string }> = ({ id }) => {
 
                 {/* Right: Text Content */}
                 <motion.div
-                    initial={{ opacity: 0, x: 50 }}
+                    initial={{ opacity: 0, x: 28 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, delay: 0.2 }}
+                    viewport={VIEWPORT_ONCE}
+                    transition={{ duration: 0.65, delay: 0.1, ease: EASE_EDITORIAL }}
                     className="space-y-8"
                 >
                     <div>
@@ -62,13 +69,12 @@ const AboutSectionVogue: React.FC<{ id: string }> = ({ id }) => {
                             href={YOUR_RESUME_PATH}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-block border-b border-primary text-primary hover:text-primary-dark transition-colors pb-1 tracking-widest uppercase text-sm"
+                            className="inline-block border-b border-primary text-primary hover:text-primary-dark transition-colors duration-200 pb-1 tracking-widest uppercase text-sm"
                         >
                             Read Full Bio
                         </a>
                     </div>
                 </motion.div>
-
             </div>
         </SectionWrapper>
     );

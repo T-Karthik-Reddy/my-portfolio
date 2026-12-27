@@ -42,6 +42,12 @@ export interface ChatMessage {
   timestamp: Date;
 }
 
+export interface ExperienceImage {
+  thumb: string;
+  full: string;
+  alt?: string;
+}
+
 export interface Experience {
   id: string;
   role: string;
@@ -49,7 +55,22 @@ export interface Experience {
   duration: string;
   description: string;
   logo?: string;
-  images?: string[];
+  images?: ExperienceImage[];
+}
+
+export interface ResearchPaper {
+  id: string;
+  title: string;
+  authors: string;
+  venue: string;
+  date: string;
+  status: string;
+  abstract: string;
+  keyFindings: string[];
+  tags: string[];
+  url?: string;
+  linkLabel?: string;
+  availabilityNote?: string;
 }
 
 // Interface for FontAwesome specific icons if needed elsewhere directly

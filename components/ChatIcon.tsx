@@ -1,4 +1,6 @@
 import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { EASE_EDITORIAL } from '../lib/motion';
 
 interface ChatIconProps {
   onClick: () => void;
@@ -20,12 +22,24 @@ const CloseIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 const ChatIcon: React.FC<ChatIconProps> = ({ onClick, isOpen }) => {
   return (
     <button
+      type="button"
       onClick={onClick}
-      className="fixed bottom-6 right-6 bg-primary hover:bg-primary-dark text-background p-4 rounded-full shadow-xl focus:outline-none focus:ring-2 focus:ring-primary-light focus:ring-opacity-50 transition-all duration-300 transform hover:scale-110 z-[100]"
-      aria-label={isOpen ? "Close chat" : "Open chat"}
+      className="fixed bottom-6 right-6 bg-primary hover:bg-primary-dark text-background p-4 rounded-full shadow-xl focus:outline-none focus:ring-2 focus:ring-primary-light focus:ring-opacity-50 transition-[transform,background-color,box-shadow] duration-200 ease-out hover:scale-105 active:scale-95 z-[100]"
+      aria-label={isOpen ? 'Close chat' : 'Open chat'}
       aria-expanded={isOpen}
     >
-      {isOpen ? <CloseIcon className="w-7 h-7" /> : <ChatBubbleLeftRightIcon className="w-7 h-7" />}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={isOpen ? 'close' : 'chat'}
+          initial={{ opacity: 0, rotate: isOpen ? -45 : 45, scale: 0.75 }}
+          animate={{ opacity: 1, rotate: 0, scale: 1 }}
+          exit={{ opacity: 0, rotate: isOpen ? 45 : -45, scale: 0.75 }}
+          transition={{ duration: 0.16, ease: EASE_EDITORIAL }}
+          className="block"
+        >
+          {isOpen ? <CloseIcon className="w-7 h-7" /> : <ChatBubbleLeftRightIcon className="w-7 h-7" />}
+        </motion.span>
+      </AnimatePresence>
     </button>
   );
 };

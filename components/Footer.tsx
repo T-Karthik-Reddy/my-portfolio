@@ -5,7 +5,7 @@ const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-neutral py-12 border-t border-black/5">
+    <footer className="bg-background py-12 border-t border-black/5">
       <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
 
         <div className="text-center md:text-left">

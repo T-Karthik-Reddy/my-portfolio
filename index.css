@@ -1,14 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-padding-top: 5rem;
+    overflow-x: clip;
+    scrollbar-width: thin;
+    scrollbar-color: #CBD5E1 #F1F5F9;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     @apply bg-background text-textBase font-sans antialiased selection:bg-primary/30 selection:text-black;
+    overflow-x: clip;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif;
   }
@@ -16,9 +28,9 @@
 
 @layer utilities {
   .vogue-filter {
-    @apply grayscale contrast-125 transition-all duration-700 ease-out;
+    @apply grayscale contrast-125 transition-[filter,transform] duration-700 ease-out;
   }
-  
+
   .vogue-filter:hover {
     @apply grayscale-0 contrast-100 scale-105;
   }
@@ -32,22 +44,113 @@
     -webkit-text-stroke: 1px rgba(212, 175, 55, 0.3);
     color: transparent;
   }
+
+  .isolated-widget {
+    contain: layout style paint;
+  }
 }
 
-/* Custom Scrollbar */
+/* Scroll Progress Indicator (compositor-driven) */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #B8860B 0%, #D4AF37 60%, #8B6508 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: grow-scroll-progress auto linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  /* Subtle hero scroll parallax (compositor-driven) */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes hero-bg-parallax {
+      from {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      to {
+        transform: translate3d(0, 12%, 0) scale(1.06);
+      }
+    }
+
+    @keyframes hero-fg-parallax {
+      from {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+      }
+      to {
+        transform: translate3d(0, -10%, 0);
+        opacity: 0.45;
+      }
+    }
+
+    .hero-parallax-scope {
+      view-timeline: --hero-scope block;
+      overflow: clip;
+    }
+
+    .hero-parallax-bg {
+      animation: hero-bg-parallax linear both;
+      animation-timeline: --hero-scope;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .hero-parallax-fg {
+      animation: hero-fg-parallax linear both;
+      animation-timeline: --hero-scope;
+      animation-range: exit 0% exit 85%;
+    }
+  }
+
+  @keyframes scroll-cue-pulse {
+    0%, 100% {
+      transform: translateY(0);
+      opacity: 0.9;
+    }
+    50% {
+      transform: translateY(8px);
+      opacity: 0.35;
+    }
+  }
+
+  .scroll-cue-dot {
+    animation: scroll-cue-pulse 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+}
+
+/* Custom Scrollbar matched to editorial light palette */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #F1F5F9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: #CBD5E1;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D4AF37;
+  background: #B8860B;
 }
