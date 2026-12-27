@@ -21,7 +21,7 @@ const SectionWrapper: React.FC<SectionWrapperProps> = ({
 }) => {
   return (
     <section id={id} className={`py-16 md:py-24 ${className}`}>
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6 lg:px-8">
         {title && (
           <div className="text-center mb-12 md:mb-16">
             <h2 className={`text-3xl sm:text-4xl font-bold mb-3 animate-fade-in-up ${titleClassName}`}>

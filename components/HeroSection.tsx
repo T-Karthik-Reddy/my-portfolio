@@ -7,51 +7,54 @@ const HeroSection: React.FC<{ id: string }> = ({ id }) => {
     return (
         <section
             id={id}
-            className="hero-parallax-scope relative h-screen w-full flex flex-col items-center justify-start overflow-hidden bg-background"
+            className="hero-parallax-scope hero-viewport relative w-full flex flex-col justify-between overflow-x-clip bg-background"
         >
-            {/* Full Screen Background Image */}
-            <div className="hero-parallax-bg absolute inset-0 z-0">
+            {/* Full Screen Background Image: full shoulders + seamless fade to pearl on mobile, classic full-bleed on md+ */}
+            <div className="hero-parallax-bg absolute inset-x-0 top-0 h-[50svh] sm:h-[54svh] md:inset-0 md:h-full z-0 overflow-hidden">
                 <picture>
-                    <source type="image/webp" srcSet="vogue.webp" />
+                    <source type="image/webp" srcSet="vogue-hero.webp" />
                     <img
-                        src="vogue.png"
+                        src="vogue-hero.png"
                         alt="Karthik Vogue Cover"
                         width={1038}
-                        height={1515}
+                        height={1047}
                         decoding="sync"
                         {...({ fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLImageElement>)}
-                        className="w-full h-full object-cover grayscale contrast-125"
+                        className="w-full h-full object-cover object-top grayscale contrast-125"
                     />
                 </picture>
-                {/* Overlay Gradient for Text Readability */}
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40" />
+                {/* Mobile: fade bottom smoothly into page pearl background for crisp print-editorial contrast */}
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent from-55% via-background/60 via-80% to-background md:hidden" />
+                {/* Desktop: preserve original editorial bottom scrim */}
+                <div className="hidden md:block absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/45" />
             </div>
 
-            {/* MASTHEAD - The User's Name as the Vogue Logo */}
-            <motion.div
-                initial={{ y: -24, opacity: 1 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.75, ease: EASE_EDITORIAL }}
-                className="hero-parallax-fg relative z-20 text-center w-full pt-24"
-            >
-                <h1 className="font-serif font-bold text-[15vw] md:text-[18vw] leading-[0.8] text-primary tracking-tighter mix-blend-difference opacity-90">
-                    KARTHIK
-                </h1>
-            </motion.div>
+            {/* Foreground Container: print-editorial mobile cover, classic floating Vogue cover on md+ */}
+            <div className="hero-parallax-fg relative z-20 flex flex-1 flex-col justify-between w-full container mx-auto pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:px-6 lg:px-8 pt-[max(4.5rem,calc(env(safe-area-inset-top)+3.5rem))] md:pt-24 pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] md:pb-12">
+                {/* MASTHEAD - The User's Name as the Vogue Logo */}
+                <motion.div
+                    initial={{ y: -24, opacity: 1 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.75, ease: EASE_EDITORIAL }}
+                    className="relative z-20 text-center w-full"
+                >
+                    <h1 className="font-serif font-bold text-[clamp(3.15rem,16vw,6.25rem)] md:text-[clamp(5.5rem,15.5vw,13.75rem)] leading-[0.82] text-primary tracking-tighter md:mix-blend-difference opacity-100 md:opacity-90 drop-shadow-[0_1px_6px_rgba(255,255,255,0.45)] md:drop-shadow-none">
+                        KARTHIK
+                    </h1>
+                </motion.div>
 
-            {/* Floating Headlines (Cover Lines) */}
-            <div className="hero-parallax-fg absolute inset-0 z-20 pointer-events-none">
-                <div className="container mx-auto h-full relative">
+                {/* Cover Lines + Action Links */}
+                <div className="flex flex-1 flex-col justify-end gap-6 sm:gap-8 pt-[24svh] md:pt-0 mt-6 md:mt-0 md:block md:absolute md:inset-0 md:pointer-events-none">
                     <motion.div
                         initial={{ opacity: 0, x: -16 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.18, duration: 0.6, ease: EASE_EDITORIAL }}
-                        className="absolute top-1/3 left-6 md:left-0 text-left pointer-events-auto mt-12"
+                        className="text-left pointer-events-auto md:absolute md:top-[37%] md:left-6 lg:left-8 md:mt-4"
                     >
-                        <h2 className="font-serif text-4xl md:text-6xl text-primary italic leading-tight drop-shadow-lg">
-                            The <br /> <span className="text-white not-italic font-bold">Future</span> <br /> of AI
+                        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-primary-dark md:text-primary italic leading-tight md:drop-shadow-lg">
+                            The <br className="hidden md:block" /> <span className="text-textBase md:text-white not-italic font-bold">Future</span> <br /> of AI
                         </h2>
-                        <p className="mt-4 text-sm font-sans text-white/90 max-w-[200px] font-medium drop-shadow-md">
+                        <p className="mt-2 md:mt-4 text-xs sm:text-sm font-sans text-textBase/75 md:text-white/95 max-w-[230px] md:max-w-[200px] font-medium md:drop-shadow-md">
                             How one developer is bridging the gap between code and creativity.
                         </p>
                     </motion.div>
@@ -60,12 +63,12 @@ const HeroSection: React.FC<{ id: string }> = ({ id }) => {
                         initial={{ opacity: 0, x: 16 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.28, duration: 0.6, ease: EASE_EDITORIAL }}
-                        className="absolute bottom-32 right-6 md:right-0 text-right pointer-events-auto"
+                        className="text-right self-end md:self-auto pointer-events-auto md:absolute md:bottom-28 lg:bottom-32 md:right-6 lg:right-8"
                     >
-                        <h3 className="font-serif text-3xl md:text-5xl text-white font-bold drop-shadow-lg">
-                            Web <br /> <span className="text-primary italic">Revolution</span>
+                        <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-textBase md:text-white font-bold md:drop-shadow-lg">
+                            Web <br className="hidden md:block" /> <span className="text-primary-dark md:text-primary italic">Revolution</span>
                         </h3>
-                        <p className="mt-4 text-sm font-sans text-white/90 ml-auto max-w-[200px] font-medium drop-shadow-md">
+                        <p className="mt-1.5 md:mt-4 text-xs sm:text-sm font-sans text-textBase/75 md:text-white/95 ml-auto max-w-[220px] md:max-w-[200px] font-medium md:drop-shadow-md">
                             Mastering the art of digital experiences.
                         </p>
                     </motion.div>
@@ -75,34 +78,34 @@ const HeroSection: React.FC<{ id: string }> = ({ id }) => {
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.36, duration: 0.6, ease: EASE_EDITORIAL }}
-                        className="absolute bottom-12 left-6 md:left-0 text-left pointer-events-auto flex flex-col sm:flex-row gap-8 sm:gap-12 items-start sm:items-end"
+                        className="grid grid-cols-2 gap-4 sm:gap-8 md:flex md:flex-row md:gap-12 items-end pointer-events-auto pt-4 border-t border-primary/25 md:border-t-0 md:pt-0 md:absolute md:bottom-10 md:left-6 lg:left-8"
                     >
                         <a
                             href={YOUR_RESUME_PATH}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group block text-left"
+                            className="group block text-left min-h-[44px]"
                         >
-                            <h4 className="font-serif text-2xl md:text-4xl text-white font-bold drop-shadow-lg group-hover:text-primary transition-colors duration-200 ease-out">
+                            <span className="block font-serif text-xl sm:text-2xl md:text-3xl lg:text-4xl text-textBase md:text-white font-bold leading-tight md:drop-shadow-lg group-hover:text-primary transition-colors duration-200 ease-out">
                                 Read The <br />
-                                <span className="text-primary italic font-normal border-b border-primary/60 group-hover:border-primary transition-colors duration-200 pb-0.5">Resume ↗</span>
-                            </h4>
-                            <p className="mt-2 text-xs font-sans text-white/90 uppercase tracking-[0.2em] font-medium drop-shadow-md">
-                                Download CV & Credentials
-                            </p>
+                                <span className="text-primary-dark md:text-primary italic font-normal border-b border-primary/60 group-hover:border-primary transition-colors duration-200 pb-0.5">Resume ↗</span>
+                            </span>
+                            <span className="block mt-2 text-[10px] sm:text-xs font-sans text-textBase/65 md:text-white/90 uppercase tracking-[0.16em] sm:tracking-[0.2em] font-medium md:drop-shadow-md">
+                                Download CV
+                            </span>
                         </a>
 
                         <a
                             href="#projects"
-                            className="group block text-left"
+                            className="group block text-left min-h-[44px]"
                         >
-                            <h4 className="font-serif text-2xl md:text-4xl text-white font-bold drop-shadow-lg group-hover:text-primary transition-colors duration-200 ease-out">
+                            <span className="block font-serif text-xl sm:text-2xl md:text-3xl lg:text-4xl text-textBase md:text-white font-bold leading-tight md:drop-shadow-lg group-hover:text-primary transition-colors duration-200 ease-out">
                                 Selected <br />
-                                <span className="text-primary italic font-normal border-b border-primary/60 group-hover:border-primary transition-colors duration-200 pb-0.5">Works ↓</span>
-                            </h4>
-                            <p className="mt-2 text-xs font-sans text-white/90 uppercase tracking-[0.2em] font-medium drop-shadow-md">
-                                Systems & AI Systems
-                            </p>
+                                <span className="text-primary-dark md:text-primary italic font-normal border-b border-primary/60 group-hover:border-primary transition-colors duration-200 pb-0.5">Works ↓</span>
+                            </span>
+                            <span className="block mt-2 text-[10px] sm:text-xs font-sans text-textBase/65 md:text-white/90 uppercase tracking-[0.16em] sm:tracking-[0.2em] font-medium md:drop-shadow-md">
+                                Systems &amp; AI
+                            </span>
                         </a>
                     </motion.div>
 

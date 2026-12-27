@@ -24,9 +24,12 @@ const ChatIcon: React.FC<ChatIconProps> = ({ onClick, isOpen }) => {
     <button
       type="button"
       onClick={onClick}
-      className="fixed bottom-6 right-6 bg-primary hover:bg-primary-dark text-background p-4 rounded-full shadow-xl focus:outline-none focus:ring-2 focus:ring-primary-light focus:ring-opacity-50 transition-[transform,background-color,box-shadow] duration-200 ease-out hover:scale-105 active:scale-95 z-[100]"
-      aria-label={isOpen ? 'Close chat' : 'Open chat'}
+      className={`${
+        isOpen ? 'hidden sm:flex' : 'flex'
+      } fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] sm:bottom-6 sm:right-6 w-14 h-14 items-center justify-center bg-primary hover:bg-primary-dark text-white rounded-full shadow-xl border border-white/20 transition-[transform,background-color,box-shadow] duration-200 ease-out hover:scale-105 active:scale-95 z-[100]`}
+      aria-label={isOpen ? 'Close chat' : 'Open portfolio assistant'}
       aria-expanded={isOpen}
+      aria-controls="portfolio-chatbot"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
@@ -36,8 +39,9 @@ const ChatIcon: React.FC<ChatIconProps> = ({ onClick, isOpen }) => {
           exit={{ opacity: 0, rotate: isOpen ? 45 : -45, scale: 0.75 }}
           transition={{ duration: 0.16, ease: EASE_EDITORIAL }}
           className="block"
+          aria-hidden="true"
         >
-          {isOpen ? <CloseIcon className="w-7 h-7" /> : <ChatBubbleLeftRightIcon className="w-7 h-7" />}
+          {isOpen ? <CloseIcon className="w-6 h-6" /> : <ChatBubbleLeftRightIcon className="w-6 h-6" />}
         </motion.span>
       </AnimatePresence>
     </button>

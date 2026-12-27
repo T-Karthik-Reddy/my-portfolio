@@ -35,11 +35,26 @@ export interface ContactLink {
   ariaLabel?: string;
 }
 
+export interface ChatActionLink {
+  label: string;
+  url: string;
+  kind: 'external' | 'section' | 'resume' | 'email' | 'copy-email';
+}
+
 export interface ChatMessage {
   id: string;
   text: string;
   sender: 'user' | 'bot' | 'system';
   timestamp: Date;
+  badge?: string;
+  highlights?: string[];
+  links?: ChatActionLink[];
+  suggestions?: string[];
+}
+
+export interface ChatConversationContext {
+  lastIntent?: string;
+  lastEntityId?: string;
 }
 
 export interface ExperienceImage {
